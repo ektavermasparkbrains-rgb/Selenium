@@ -1,4 +1,6 @@
 import pytest
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 from hrmpages.LoginPage import LoginPage
 from hrmhelper.config import BaseUrl, Username, Password
@@ -14,3 +16,5 @@ class Test_Login:
 
     def test_valid_login(self):
         self.login_page.login(Username, Password)
+        WebDriverWait(self.driver, 10).until(EC.url_contains("dashboard"))
+        assert "dashboard" in self.driver.current_url
